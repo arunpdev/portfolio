@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.js Developer Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #00d4aa;
+        --secondary-color: #1a1a1a;
+        --background-color: #0a0a0a;
+        --surface-color: #1e1e1e;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --accent-color: #ff6b35;
+        --border-color: #333333;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .mobile-menu span {
+        width: 25px;
+        height: 3px;
+        background: var(--text-primary);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--background-color) 0%,
+          var(--surface-color) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23333" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.1;
+      }
+
+      .hero-content {
+        z-index: 1;
+        max-width: 800px;
+        padding: 0 2rem;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero h2 {
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        font-weight: 300;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 212, 170, 0.3);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* Sections */
+      .section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--primary-color);
+      }
+
+      /* About Section */
+      .about-content {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+      }
+
+      .about-text p {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+
+      .about-highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .highlight-card {
+        background: var(--surface-color);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .highlight-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+      }
+
+      .highlight-card i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .highlight-card h4 {
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .highlight-card p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .skill-category {
+        background: var(--surface-color);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+      }
+
+      .skill-category:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+      }
+
+      .skill-category h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .skill-list {
+        list-style: none;
+      }
+
+      .skill-list li {
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+        padding-left: 1rem;
+        position: relative;
+      }
+
+      .skill-list li::before {
+        content: "▹";
+        color: var(--primary-color);
+        position: absolute;
+        left: 0;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: var(--surface-color);
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary-color);
+        box-shadow: 0 20px 40px rgba(0, 212, 170, 0.1);
+      }
+
+      .project-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(
+          45deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-content h3 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .project-content p {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .tech-tag {
+        background: var(--primary-color);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .project-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .project-links a:hover {
+        color: var(--accent-color);
+      }
+
+      /* Experience Section */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--primary-color);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        margin-left: 0;
+        margin-right: 50%;
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 50%;
+        margin-right: 0;
+        text-align: left;
+      }
+
+      .timeline-content {
+        background: var(--surface-color);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        position: relative;
+      }
+
+      .timeline-content::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        transform: translateY(-50%);
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content::before {
+        right: -60px;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content::before {
+        left: -60px;
+      }
+
+      .timeline-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-content h4 {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .timeline-content p {
+        color: var(--text-secondary);
+      }
+
+      /* Contact Section */
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .contact-info h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .contact-info p {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        padding: 1rem;
+        background: var(--surface-color);
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .contact-link:hover {
+        border-color: var(--primary-color);
+        transform: translateX(5px);
+      }
+
+      .contact-link i {
+        color: var(--primary-color);
+        font-size: 1.2rem;
+      }
+
+      .contact-form {
+        background: var(--surface-color);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        background: var(--background-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-size: 1rem;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--surface-color);
+        text-align: center;
+        padding: 2rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .footer p {
+        color: var(--text-secondary);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .mobile-menu {
+          display: flex;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .about-content {
+          text-align: center;
+        }
+
+        .about-highlights {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline::before {
+          left: 20px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content,
+        .timeline-item:nth-child(even) .timeline-content {
+          margin-left: 50px;
+          margin-right: 0;
+          text-align: left;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before,
+        .timeline-item:nth-child(even) .timeline-content::before {
+          left: -35px;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      /* Scroll to top button */
+      .scroll-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--primary-color);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .scroll-top:hover {
+        background: var(--accent-color);
+        transform: translateY(-3px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Portfolio</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content fade-in-up">
+        <h1>Node.js Developer</h1>
+        <h2>Building Scalable Backend Solutions</h2>
+        <p>
+          Passionate about creating robust, efficient, and scalable applications
+          using Node.js, Express, and modern web technologies. Specialized in
+          RESTful APIs, microservices architecture, and cloud deployment.
+        </p>
+        <div class="cta-buttons">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Hello, I'm Arun Phulwariya</h3>
+          <p>
+            I'm a passionate backend developer with 9 years of experience in the
+            field, including 6+ years specializing in Node.js. I love solving
+            complex problems and creating efficient solutions that make a
+            difference.
+          </p>
+          <p>
+            My expertise includes developing RESTful APIs, implementing
+            authentication systems, database design, and deploying applications
+            to cloud platforms. I'm always eager to learn new technologies and
+            best practices.
+          </p>
+          <p>
+            When I'm not coding, you can find me contributing to open-source
+            projects, writing technical blog posts, or exploring new
+            technologies in the Node.js ecosystem.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <i class="fas fa-code"></i>
+            <h4>9+ Years Experience</h4>
+            <p>
+              Extensive experience in backend development and system
+              architecture
+            </p>
+          </div>
+          <div class="highlight-card">
+            <i class="fab fa-node-js"></i>
+            <h4>Node.js Specialist</h4>
+            <p>
+              6+ years focused on Node.js, Express, and modern JavaScript
+              frameworks
+            </p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-rocket"></i>
+            <h4>Scalable Solutions</h4>
+            <p>
+              Built high-performance APIs handling millions of requests daily
+            </p>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-users"></i>
+            <h4>Team Leadership</h4>
+            <p>Mentored junior developers and led technical decision-making</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <h2 class="section-title">Skills & Technologies</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fab fa-node-js"></i> Backend Development</h3>
+          <ul class="skill-list">
+            <li>Node.js & Express.js</li>
+            <li>NestJS Framework</li>
+            <li>RESTful API Development</li>
+            <li>GraphQL</li>
+            <li>Microservices Architecture</li>
+            <li>Authentication & Authorization</li>
+            <li>JWT & OAuth</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-database"></i> Databases</h3>
+          <ul class="skill-list">
+            <li>MongoDB & Mongoose</li>
+            <li>PostgreSQL & Sequelize</li>
+            <li>Redis</li>
+            <li>Database Design</li>
+            <li>Data Modeling</li>
+            <li>Query Optimization</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-cloud"></i> DevOps & Cloud</h3>
+          <ul class="skill-list">
+            <li>AWS (EC2, S3, Lambda)</li>
+            <li>Docker & Docker Compose</li>
+            <li>CI/CD Pipelines</li>
+            <li>Nginx</li>
+            <li>PM2 Process Manager</li>
+            <li>Monitoring & Logging</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-code"></i> Programming Languages</h3>
+          <ul class="skill-list">
+            <li>JavaScript (ES6+)</li>
+            <li>TypeScript</li>
+            <li>Python</li>
+            <li>Rust (Learning)</li>
+            <li>Shell Scripting</li>
+            <li>SQL</li>
+            <li>HTML/CSS</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-tools"></i> Tools & Frameworks</h3>
+          <ul class="skill-list">
+            <li>Git & GitHub</li>
+            <li>Jest Testing Framework</li>
+            <li>Swagger/OpenAPI</li>
+            <li>Webpack</li>
+            <li>ESLint & Prettier</li>
+            <li>Postman</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3><i class="fas fa-layer-group"></i> Additional Skills</h3>
+          <ul class="skill-list">
+            <li>Agile/Scrum Methodology</li>
+            <li>API Documentation</li>
+            <li>Performance Optimization</li>
+            <li>Security Best Practices</li>
+            <li>Code Review</li>
+            <li>Technical Writing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="project-content">
+            <h3>E-Commerce API</h3>
+            <p>
+              A comprehensive RESTful API for an e-commerce platform built with
+              Node.js, Express, and MongoDB. Features include user
+              authentication, product management, order processing, and payment
+              integration.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Express</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">JWT</span>
+              <span class="tech-tag">Stripe</span>
+            </div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
+              <a href="#" target="_blank"
+                ><i class="fas fa-external-link-alt"></i> Live Demo</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="project-content">
+            <h3>Social Media API</h3>
+            <p>
+              A scalable social media backend API with real-time features
+              including user profiles, posts, comments, likes, and real-time
+              notifications using WebSocket connections.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Socket.io</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">AWS S3</span>
+            </div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
+              <a href="#" target="_blank"
+                ><i class="fas fa-external-link-alt"></i> Live Demo</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="project-content">
+            <h3>Analytics Dashboard API</h3>
+            <p>
+              A real-time analytics API that processes and aggregates data from
+              multiple sources, providing insights through RESTful endpoints and
+              WebSocket connections for live updates.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">GraphQL</span>
+              <span class="tech-tag">MongoDB</span>
+              <span class="tech-tag">Redis</span>
+              <span class="tech-tag">Docker</span>
+            </div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
+              <a href="#" target="_blank"
+                ><i class="fas fa-external-link-alt"></i> Live Demo</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-image">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="project-content">
+            <h3>Microservices Architecture</h3>
+            <p>
+              A distributed system built with microservices architecture using
+              Node.js, Docker, and Kubernetes. Includes service discovery, load
+              balancing, and centralized logging.
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Kubernetes</span>
+              <span class="tech-tag">RabbitMQ</span>
+              <span class="tech-tag">Elasticsearch</span>
+            </div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
+              <a href="#" target="_blank"
+                ><i class="fas fa-external-link-alt"></i> Live Demo</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Senior Node.js Developer</h3>
+            <h4>ANGARA ECOMMERCE PRIVATE LIMITED • 2019 - Present</h4>
+            <p>
+              Leading the development of scalable, high-traffic APIs and backend
+              systems for a global e-commerce platform. Implementing
+              microservices architecture, optimizing system performance, and
+              mentoring junior developers.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Software Developer</h3>
+            <h4>Emizen Tech Pvt. Ltd • 2016 - 2017</h4>
+            <p>
+              Developed and maintained web applications, contributed to backend
+              and frontend features, and collaborated with cross-functional
+              teams to deliver client projects on time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <h3>Let's Connect!</h3>
+          <p>
+            I'm always interested in new opportunities and exciting projects.
+            Whether you have a question or just want to say hi, feel free to
+            reach out!
+          </p>
+          <div class="contact-links">
+            <a href="mailto:aphulwariya373@gmail.com" class="contact-link">
+              <i class="fas fa-envelope"></i>
+              <span>aphulwariya373@gmail.com</span>
+            </a>
+            <a href="tel:+919982911922" class="contact-link">
+              <i class="fas fa-phone"></i>
+              <span>+91 9982911922</span>
+            </a>
+            <a
+              href="https://github.com/arunpdev"
+              target="_blank"
+              class="contact-link"
+            >
+              <i class="fab fa-github"></i>
+              <span>github.com/arunpdev</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/arun-phulwariya-4a8b8155/"
+              target="_blank"
+              class="contact-link"
+            >
+              <i class="fab fa-linkedin"></i>
+              <span>linkedin.com/in/arun-phulwariya-4a8b8155</span>
+            </a>
+          </div>
+        </div>
+        <!-- Removed contact form and added work description -->
+        <div
+          class="work-description"
+          style="
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+          "
+        >
+          <h3 style="color: var(--primary-color); margin-bottom: 1rem">
+            What I Do
+          </h3>
+          <p
+            style="
+              color: var(--text-secondary);
+              font-size: 1.1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            I am a backend developer specializing in building scalable, secure,
+            and high-performance APIs and microservices using Node.js and
+            TypeScript. My work focuses on architecting robust server-side
+            solutions for web and mobile applications, integrating with
+            databases like MongoDB and PostgreSQL, and deploying to cloud
+            platforms such as AWS.
+          </p>
+          <p
+            style="
+              color: var(--text-secondary);
+              font-size: 1.1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            I have also created a service worker service in Node.js that
+            efficiently manages and runs multiple jobs based on their priority.
+            Each job can execute multiple tasks, allowing for flexible and
+            scalable background processing and automation in complex backend
+            systems.
+          </p>
+          <ul
+            style="
+              color: var(--text-secondary);
+              font-size: 1.1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <li>Designing and developing RESTful and GraphQL APIs</li>
+            <li>
+              Implementing authentication, authorization, and security best
+              practices
+            </li>
+            <li>Database modeling, optimization, and migrations</li>
+            <li>Building microservices and distributed systems</li>
+            <li>
+              Integrating third-party services (payments, email, storage, etc.)
+            </li>
+            <li>Automating CI/CD pipelines and containerization with Docker</li>
+            <li>Performance tuning and monitoring for production systems</li>
+          </ul>
+          <p style="color: var(--text-secondary); font-size: 1.1rem">
+            I deliver clean, maintainable code and collaborate closely with
+            teams to turn business requirements into technical solutions that
+            drive results.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; 2024 Arun Phulwariya. All rights reserved. Built with ❤️ using
+        HTML, CSS, and JavaScript.
+      </p>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" id="scrollTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Navbar background on scroll
+      window.addEventListener("scroll", () => {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 100) {
+          navbar.style.background = "rgba(10, 10, 10, 0.98)";
+        } else {
+          navbar.style.background = "rgba(10, 10, 10, 0.95)";
+        }
+      });
+
+      // Scroll to top functionality
+      const scrollTopBtn = document.getElementById("scrollTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 300) {
+          scrollTopBtn.classList.add("visible");
+        } else {
+          scrollTopBtn.classList.remove("visible");
+        }
+      });
+
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+
+      // Contact form handling
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form data
+          const formData = new FormData(this);
+          const data = Object.fromEntries(formData);
+
+          // Here you would typically send the data to your backend
+          console.log("Form submitted:", data);
+
+          // Show success message (you can customize this)
+          alert("Thank you for your message! I'll get back to you soon.");
+
+          // Reset form
+          this.reset();
+        });
+
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll(".section").forEach((section) => {
+        section.style.opacity = "0";
+        section.style.transform = "translateY(30px)";
+        section.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        observer.observe(section);
+      });
+
+      // Mobile menu toggle (if needed)
+      const mobileMenu = document.querySelector(".mobile-menu");
+      const navLinks = document.querySelector(".nav-links");
+
+      mobileMenu.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
